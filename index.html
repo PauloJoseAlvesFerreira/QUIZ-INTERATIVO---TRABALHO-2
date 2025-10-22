@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interativo Devil May Cry</title>
+    
+    <link rel="stylesheet" href="estilo.css"> 
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>O quanto você sabe sobre Devil May Cry? (Quiz interativo)</h1>
+
+        <div id="start-screen" class="screen active">
+            <h2>Bem-vindo(a)!</h2>
+            <label for="username">Digite seu nome:</label>
+            <input type="text" id="username" placeholder="Seu nome de Caçador">
+            <button onclick="startGame()">Iniciar Quiz</button>
+        </div>
+
+        <div id="quiz-area" class="screen">
+            <h3 id="question-counter">Questão 1 / 15</h3>
+            <div id="question-container">
+                <p id="question-text">Carregando pergunta...</p>
+                <div id="options-container" class="options">
+                    </div>
+            </div>
+            <button id="next-button" disabled>Próxima Questão</button>
+        </div>
+
+        <div id="results-screen" class="screen">
+            <h2>Resultados do Quiz</h2>
+            <p id="result-user-name">Usuário: </p>
+            <p>Acertos: <span id="correct-count">0</span></p>
+            <p>Erros: <span id="incorrect-count">0</span></p>
+            <p>Aproveitamento: <span id="percentage">0%</span></p>
+            <h3 id="performance-message">Mensagem de Desempenho</h3>
+
+            <div class="chart-container">
+                <canvas id="performanceChart"></canvas>
+            </div>
+
+            <button onclick="window.location.reload()">Refazer Quiz</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

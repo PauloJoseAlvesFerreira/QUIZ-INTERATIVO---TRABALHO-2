@@ -1,0 +1,96 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Times New Roman', Times, serif, sans-serif; 
+}
+
+body{
+    background-image: url('imagens/rivals.jpg'); 
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center center;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #e0e0e0; 
+    overflow-x: hidden; 
+}
+
+.container {
+    background-color: rgba(30, 30, 30, 0.95);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.8),
+                 0 0 20px rgba(139, 0, 0, 0.5); 
+    width: 100%;
+    max-width: 600px;
+    border: 1px solid #444; 
+}
+
+h1 {
+    text-align: center;
+    color: #FF0000;
+    margin-bottom: 25px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.screen { display: none; }
+.screen.active { display: block; }
+
+#start-screen h2 { margin-bottom: 20px; color: #FF6347; }
+#username { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #666; background-color: #222; color: #eee; border-radius: 4px; }
+#username::placeholder { color: #999; }
+#question-counter { text-align: right; font-size: 0.9em; color: #bbb; margin-bottom: 10px; }
+#question-text { font-size: 1.2em; margin-bottom: 20px; font-weight: bold; color: #e0e0e0; }
+
+.options button {
+    display: block; width: 100%; padding: 12px; margin-bottom: 10px; border: 2px solid #660000;
+    background-color: #3a0000; color: #f0f0f0; border-radius: 6px; text-align: left; cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+}
+
+.options button:hover:not(.selected) { background-color: #5a0000; border-color: #FF0000; transform: translateX(3px); }
+.options button.selected { background-color: #8b0000; color: white; border-color: #FF0000; }
+.options button.correct { background-color: #28a745 !important; color: white; border-color: #28a745; }
+.options button.incorrect { background-color: #dc3545 !important; color: white; border-color: #dc3545; }
+
+#next-button {
+    margin-top: 20px; padding: 10px 20px; width: 100%; background-color: #FF0000;
+    color: white; border: none; border-radius: 6px; cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+#next-button:hover:not(:disabled) { background-color: #b00000; transform: translateY(-2px); }
+#next-button:disabled { background-color: #555; cursor: not-allowed; }
+
+#results-screen p { font-size: 1.1em; margin-bottom: 8px; color: #e0e0e0; }
+#performance-message {
+    text-align: center; margin: 20px 0; padding: 15px; border-radius: 8px;
+    font-size: 1.5em; font-weight: bold; color: #222;
+}
+
+/* Mensagens de Desempenho */
+.excellent { background-color: #8bc34a; color: #155724; }
+.good { background-color: #ffeb3b; color: #856404; }
+.poor { background-color: #ef5350; color: #721c24; }
+
+.chart-container {
+    width: 80%; margin: 30px auto; background-color: rgba(0, 0, 0, 0.4); padding: 15px; border-radius: 8px;
+}
+
+#results-screen button {
+    display: block; width: 100%; padding: 10px; background-color: #FF0000; color: white; border: none; border-radius: 6px; cursor: pointer; transition: background-color 0.3s;
+}
+#results-screen button:hover { background-color: #b00000; }
+
+@media (max-width: 650px) {
+    .container { padding: 20px; box-shadow: none; border: none; background-color: rgba(30, 30, 30, 1); }
+    body { padding: 0; }
+    h1 { font-size: 1.8em; }
+    .options button:hover:not(.selected) { transform: none; }
+}
